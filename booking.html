@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Jadwal — LensaKala Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span> LensaKala<span>.</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka Menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="paket.html">Paket & Harga</a>
+        <a href="booking.html" class="nav-cta active">Booking Jadwal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container reveal">
+        <span class="badge">Reservasi Sesi</span>
+        <h1>Form Pemesanan & Jadwal Pemotretan</h1>
+        <p>Isi data pemesanan di bawah. Sistem otomatis mengecek ketersediaan slot jam dan menyimpan riwayat booking.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Ringkasan Statistik Pemesanan -->
+        <div class="stats-bar reveal">
+          <div class="stat-box">
+            <span class="muted">Total Pesanan</span>
+            <strong id="statTotal">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="muted">Menunggu DP</span>
+            <strong id="statPending" style="color: #b45309;">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="muted">Terkonfirmasi</span>
+            <strong id="statConfirmed" style="color: #15803d;">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="muted">Estimasi Omzet</span>
+            <strong id="statRevenue" style="color: var(--sky-600);">Rp 0</strong>
+          </div>
+        </div>
+
+        <div class="booking-layout">
+          <!-- Form Pemesanan + Validasi Lengkap -->
+          <div class="card form-card reveal">
+            <h2>Buat Pesanan Baru</h2>
+            <form id="bookingForm" novalidate>
+              <div class="form-group">
+                <label for="clientName">Nama Lengkap Pelanggan *</label>
+                <input type="text" id="clientName" placeholder="Contoh: Raka Pratama" />
+                <small class="error-msg" id="errName"></small>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="clientPhone">Nomor WhatsApp *</label>
+                  <input type="tel" id="clientPhone" placeholder="081234567890" />
+                  <small class="error-msg" id="errPhone"></small>
+                </div>
+                <div class="form-group">
+                  <label for="serviceType">Jenis Layanan *</label>
+                  <select id="serviceType"></select>
+                  <small class="error-msg" id="errService"></small>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="shootDate">Tanggal Pemotretan *</label>
+                  <input type="date" id="shootDate" />
+                  <small class="error-msg" id="errDate"></small>
+                </div>
+                <div class="form-group">
+                  <label for="shootTime">Sesi Waktu *</label>
+                  <select id="shootTime">
+                    <option value="">-- Pilih Jam --</option>
+                    <option value="08:00 - 10:00">Pagi (08:00 - 10:00)</option>
+                    <option value="10:30 - 12:30">Siang (10:30 - 12:30)</option>
+                    <option value="13:30 - 15:30">Sore Awal (13:30 - 15:30)</option>
+                    <option value="16:00 - 18:00">Golden Hour (16:00 - 18:00)</option>
+                  </select>
+                  <small class="error-msg" id="errTime"></small>
+                </div>
+              </div>
+
+              <!-- Indikator Ketersediaan Slot Real-Time -->
+              <div class="slot-indicator" id="slotIndicator">
+                <span class="muted">Pilih tanggal untuk melihat ketersediaan slot jam:</span>
+                <div class="slot-badges" id="slotBadges"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="shootLocation">Lokasi Pemotretan *</label>
+                <input type="text" id="shootLocation" placeholder="Studio LensaKala / Alamat Outdoor" />
+                <small class="error-msg" id="errLocation"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="notes">Catatan Konsep (Opsional)</label>
+                <textarea id="notes" rows="2" placeholder="Contoh: Tema casual warna putih & biru muda"></textarea>
+              </div>
+
+              <div class="price-banner">
+                <span>Total Biaya Paket:</span>
+                <strong id="bookingPriceDisplay">Rp 0</strong>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Simpan Jadwal Pemesanan</button>
+            </form>
+          </div>
+
+          <!-- Pencatatan Pesanan, Pencarian, Filter Status, Nota Detail, Update Status & Hapus -->
+          <div class="card list-card reveal">
+            <div class="list-header">
+              <div>
+                <h2>Daftar Pemesanan Pelanggan</h2>
+                <p class="muted" id="bookingSummary">0 pesanan tercatat</p>
+              </div>
+              <div class="filter-controls">
+                <select id="filterStatus" class="status-select">
+                  <option value="all">Semua Status</option>
+                  <option value="Menunggu DP">Menunggu DP</option>
+                  <option value="Terkonfirmasi">Terkonfirmasi</option>
+                </select>
+                <input type="text" id="searchBooking" class="search-input" placeholder="Cari nama / paket..." />
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="booking-table">
+                <thead>
+                  <tr>
+                    <th>Klien</th>
+                    <th>Layanan & Jadwal</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="bookingTableBody"></tbody>
+              </table>
+            </div>
+            <div id="emptyState" class="empty-state">
+              Tidak ada data pemesanan yang sesuai pencarian.
+            </div>
+            <div class="table-footer">
+              <button type="button" id="resetSampleBtn" class="btn-link">Pulihkan Data Contoh Awal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Detail Bukti Booking / Nota -->
+  <div id="receiptModal" class="modal-overlay">
+    <div class="modal-box receipt-box">
+      <button class="modal-close" id="closeReceipt">✕</button>
+      <span class="badge">Bukti Reservasi Sesi</span>
+      <h3>Detail Pemesanan Pelanggan</h3>
+      <div id="receiptContent" class="receipt-content"></div>
+      <button type="button" id="closeReceiptBtn" class="btn btn-primary btn-block">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p><strong>LensaKala Studio</strong> — Jl. Raya Serang Km. 12, Cikupa, Kab. Tangerang, Banten</p>
+        <p class="muted">Buka Setiap Hari: 08.00 – 19.00 WIB • WhatsApp: 0812-8890-4412</p>
+      </div>
+      <p class="muted">Project UAS Pengembangan Aplikasi Website • 2026</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+ <script src="script.js"></script>
+</body>
+</html>

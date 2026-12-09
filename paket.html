@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paket & Harga — LensaKala Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span> LensaKala<span>.</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka Menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="paket.html" class="active">Paket & Harga</a>
+        <a href="booking.html" class="nav-cta">Booking Jadwal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container reveal">
+        <span class="badge">Katalog Layanan</span>
+        <h1>Pilih Paket Fotografi Sesuai Kebutuhan</h1>
+        <p>Filter berdasarkan kategori layanan, bandingkan fasilitas, atau hitung estimasi biaya tambahan.</p>
+      </div>
+    </section>
+
+    <!-- Filter Paket Interaktif (jQuery) -->
+    <section class="section">
+      <div class="container">
+        <div class="promo-strip reveal">
+          <span>🎓 <strong>Promo Wisuda Desember:</strong> Gratis cetak 2 lembar foto 10R untuk pemesanan sesi pagi (08.00 – 10.00 WIB).</span>
+        </div>
+
+        <div class="filter-bar reveal" id="categoryFilter">
+          <button class="filter-btn active" data-filter="all">Semua Paket (6)</button>
+          <button class="filter-btn" data-filter="personal">Wisuda & Personal</button>
+          <button class="filter-btn" data-filter="couple">Prewedding & Lamaran</button>
+          <button class="filter-btn" data-filter="commercial">Produk & Event</button>
+        </div>
+
+        <div class="grid-3" id="packageContainer"></div>
+      </div>
+    </section>
+
+    <!-- Tabel Ringkasan Perbandingan Fasilitas -->
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Perbandingan Fasilitas Tiap Paket</h2>
+          <p>Detail kelengkapan file, durasi, dan kuota foto edit untuk memudahkan pilihan Anda.</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="table-wrap">
+            <table class="booking-table">
+              <thead>
+                <tr>
+                  <th>Nama Paket</th>
+                  <th>Kategori</th>
+                  <th>Durasi / Kuota</th>
+                  <th>Jumlah Foto Edit</th>
+                  <th>Harga</th>
+                </tr>
+              </thead>
+              <tbody id="comparisonTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kalkulator Simulasi Biaya Pemotretan -->
+    <section class="section">
+      <div class="container">
+        <div class="calc-box reveal">
+          <div class="calc-info">
+            <span class="badge">Simulasi Cepat</span>
+            <h2>Hitung Estimasi Biaya Sesi</h2>
+            <p>Sesuaikan pilihan paket utama, ekstra jam pemotretan, tambahan videografer, dan cetak album fisik.</p>
+            <ul class="pkg-list" style="margin-top: 14px;">
+              <li>✓ Tambahan durasi dihitung Rp 150.000 per jam</li>
+              <li>✓ Cetak PhotoBook Hardcover 20 halaman Rp 250.000</li>
+              <li>✓ Tambahan Videografer Reels / Teaser Rp 300.000</li>
+            </ul>
+          </div>
+
+          <form id="estimatorForm" class="calc-form">
+            <div class="form-group">
+              <label for="calcPackage">Jenis Paket Utama</label>
+              <select id="calcPackage"></select>
+            </div>
+            <div class="form-group">
+              <label for="extraHours">Tambahan Durasi (Rp 150.000 / jam)</label>
+              <input type="number" id="extraHours" min="0" max="8" value="0" />
+            </div>
+            <div class="form-group checkbox-row">
+              <input type="checkbox" id="addAlbum" />
+              <label for="addAlbum">Tambah Cetak PhotoBook Hardcover (+Rp 250.000)</label>
+            </div>
+            <div class="form-group checkbox-row">
+              <input type="checkbox" id="addVideo" />
+              <label for="addVideo">Tambah Videografer Highlight 1 Menit (+Rp 300.000)</label>
+            </div>
+            <div class="calc-result">
+              <span>Estimasi Total:</span>
+              <strong id="estimatedTotal">Rp 350.000</strong>
+            </div>
+            <a id="proceedBookingBtn" href="booking.html" class="btn btn-primary btn-block">Lanjut Booking Paket Ini</a>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p><strong>LensaKala Studio</strong> — Jl. Raya Serang Km. 12, Cikupa, Kab. Tangerang, Banten</p>
+        <p class="muted">Buka Setiap Hari: 08.00 – 19.00 WIB • WhatsApp: 0812-8890-4412</p>
+      </div>
+      <p class="muted">Project UAS Pengembangan Aplikasi Website • 2026</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+ <script src="script.js"></script>
+</body>
+</html>
